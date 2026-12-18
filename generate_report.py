@@ -70,18 +70,18 @@ def player_info(p, impact_src, idx, me_id=None, key=None, seen=None):
     pre = impact_src.get(f"preMatchDoubleRatingPlayer{idx}")
     imp = impact_src.get(f"matchDoubleRatingImpactPlayer{idx}")
     post = (p.get("postMatchRating") or {}).get("doubles")
-    pid, name, dupr = p.get("id"), fix_text(p.get("fullName") or "?").strip(), p.get("duprId")
+    pid, name = p.get("id"), fix_text(p.get("fullName") or "?").strip()
     if key is not None and pid != me_id:
         alias = alias_for(pid, key)
         if seen is not None:
             other = seen.setdefault(alias, pid)
             if other != pid:
                 raise SystemExit(f"代號碰撞：{alias} 同時對應 {other} 與 {pid}，請調大 ALIAS_LEN")
-        pid, name, dupr = alias, alias, None
+        pid, name = alias, alias
+    # duprId 屬個人隱私，一律不輸出（含本人）
     return {
         "id": pid,
         "name": name,
-        "duprId": dupr,
         "pre": round(pre, 3) if pre is not None else None,
         "impact": round(imp, 4) if imp is not None else None,
         "post": post,
@@ -93,7 +93,7 @@ def build(data, key=None):
     me_id = int(data["playerId"])
     seen = {}
     matches = []
-    me_name = me_dupr = None
+    me_name = None
     for m in data["hits"]:
         teams = m["teams"]
         my_idx = None
@@ -113,7 +113,7 @@ def build(data, key=None):
         my_players = team_players(mine)
         me = my_players[0] if my_slot == "player1" else my_players[1]
         partner = my_players[1] if my_slot == "player1" else my_players[0]
-        me_name, me_dupr = me["name"], me["duprId"]
+        me_name = me["name"]
 
         games = []
         for g in range(1, 6):
@@ -154,7 +154,7 @@ def build(data, key=None):
             if nxt["me"]["post"] is not None:
                 cur = nxt["me"]["post"]
     matches = ordered
-    return {"playerId": me_id, "name": me_name, "duprId": me_dupr, "matches": matches}
+    return {"playerId": me_id, "name": me_name, "matches": matches}
 
 
 def main():

@@ -54,8 +54,6 @@
   #chart { width: 100%; height: 300px; display: block; touch-action: pan-y; cursor: crosshair; }
   .tooltip { position: fixed; pointer-events: none; background: #0b1220; border: 1px solid var(--border);
        border-radius: 8px; padding: 8px 10px; font-size: 13px; display: none; z-index: 10; max-width: min(320px, calc(100vw - 16px)); }
-  .streak { display: flex; flex-wrap: wrap; gap: 3px; }
-  .streak span { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
   .score { font-variant-numeric: tabular-nums; font-weight: 600; }
   .event { max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
@@ -206,11 +204,6 @@
     <svg id="chart"></svg>
   </div>
 
-  <div class="panel">
-    <h2>近期戰績 <small>由舊到新</small></h2>
-    <div class="streak" id="streak"></div>
-  </div>
-
   <div class="grid2">
     <div class="panel">
       <h2>每月統計 <span class="scroll-hint">左右滑動 →</span></h2>
@@ -292,7 +285,7 @@ const winBar = (w, n) => `${pct(w, n).toFixed(0)}%<span class="bar" style="width
 const first = M[0], last = M[M.length - 1];
 document.getElementById("title").textContent = `${DATA.name} · DUPR 雙打對戰紀錄`;
 document.getElementById("subtitle").textContent =
-  `DUPR ID：${DATA.duprId}　｜　期間：${first.date} ～ ${last.date}　｜　共 ${M.length} 場`;
+  `期間：${first.date} ～ ${last.date}　｜　共 ${M.length} 場`;
 
 const wins = M.filter(m => m.win).length, losses = M.length - wins;
 const pf = M.reduce((s, m) => s + ptsFor(m), 0), pa = M.reduce((s, m) => s + ptsAgainst(m), 0);
@@ -427,16 +420,6 @@ function inspectChartAt(e) {
 }
 drawChart();
 addEventListener("resize", () => { clearChartHighlight(); drawChart(); });
-
-// ---------- 近期戰績方塊 ----------
-const streakEl = document.getElementById("streak");
-streakEl.innerHTML = M.map((m, i) => `<span data-i="${i}" style="background:${m.win ? "var(--win)" : "var(--loss)"}"></span>`).join("");
-streakEl.querySelectorAll("span").forEach(sp => {
-  sp.addEventListener("pointerdown", e => showTip(e, matchTip(M[+sp.dataset.i])));
-  sp.addEventListener("mouseenter", e => showTip(e, matchTip(M[+sp.dataset.i])));
-  sp.addEventListener("mousemove", moveTip);
-  sp.addEventListener("mouseleave", hideTip);
-});
 
 // ---------- 可排序表格 ----------
 function renderTable(el, cols, rows, sortKey, sortDir = -1) {
