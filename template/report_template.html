@@ -56,7 +56,6 @@
        border-radius: 8px; padding: 8px 10px; font-size: 13px; display: none; z-index: 10; max-width: min(320px, calc(100vw - 16px)); }
   .score { font-variant-numeric: tabular-nums; font-weight: 600; }
   .event { max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
-  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
   /* 頁籤 */
   .tabs { display: flex; gap: 4px; margin-top: 20px; border-bottom: 1px solid var(--border);
        overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
@@ -180,7 +179,6 @@
     .lv-xlab div { font-size: 11px; line-height: 1.35; }
     details.lv summary { padding: 11px 12px; font-size: 13.5px; }
     details.lv .match-scroll { padding: 10px; }
-    footer { font-size: 11.5px; margin-top: 22px; }
   }
 </style>
 </head>
@@ -260,7 +258,6 @@
     </div>
   </section>
 
-  <footer id="footer"></footer>
 </div>
 <div class="tooltip" id="tip"></div>
 
@@ -644,7 +641,6 @@ addEventListener("hashchange", () => showTab(location.hash === "#level" ? "level
 addEventListener("resize", () => { if (document.getElementById("tab-level").classList.contains("active")) drawLevelBars(); });
 showTab(location.hash === "#level" ? "level" : "overview");
 
-document.getElementById("footer").textContent = `資料來源：DUPR 雙打對戰紀錄（Player ID ${DATA.playerId}）・評分欄位小字為該球員賽前雙打評分`;
 </script>
 </body>
 </html>

@@ -78,6 +78,8 @@ def player_info(p, impact_src, idx, me_id=None, key=None, seen=None):
             if other != pid:
                 raise SystemExit(f"代號碰撞：{alias} 同時對應 {other} 與 {pid}，請調大 ALIAS_LEN")
         pid, name = alias, alias
+    elif key is not None:
+        pid = "ME"  # 本人的 DUPR 內部 id 也屬個人隱私，以固定代號取代
     # duprId 屬個人隱私，一律不輸出（含本人）
     return {
         "id": pid,
@@ -154,7 +156,7 @@ def build(data, key=None):
             if nxt["me"]["post"] is not None:
                 cur = nxt["me"]["post"]
     matches = ordered
-    return {"playerId": me_id, "name": me_name, "matches": matches}
+    return {"name": me_name, "matches": matches}
 
 
 def main():
