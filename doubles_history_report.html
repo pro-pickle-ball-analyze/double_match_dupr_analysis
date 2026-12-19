@@ -213,17 +213,6 @@
     </div>
   </div>
 
-  <div class="grid2">
-    <div class="panel">
-      <h2>搭檔統計 <span class="scroll-hint">左右滑動 →</span><small>點欄位標題可排序</small></h2>
-      <div class="scroll"><table id="tblPartner"></table></div>
-    </div>
-    <div class="panel">
-      <h2>對手統計 <span class="scroll-hint">左右滑動 →</span><small>點欄位標題可排序</small></h2>
-      <div class="scroll"><table id="tblOpp"></table></div>
-    </div>
-  </div>
-
   <div class="panel">
     <h2>比賽明細</h2>
     <div class="filters">
@@ -468,15 +457,6 @@ renderTable(document.getElementById("tblEvent"),
   [{ key: "name", label: "賽事", tdClass: "event", html: r => `<span title="${esc(r.name)}">${esc(r.name)}</span>` },
    { key: "last", label: "日期" }, ...baseCols],
   group(m => m.event), "last", -1);
-
-const avgCol = { key: "avgR", label: "平均評分", num: true, html: r => fmt(r.avgR), sort: r => r.avgR ?? -1 };
-renderTable(document.getElementById("tblPartner"),
-  [{ key: "name", label: "搭檔" }, avgCol, ...baseCols],
-  group(m => m.partner), "n", -1);
-
-renderTable(document.getElementById("tblOpp"),
-  [{ key: "name", label: "對手" }, avgCol, ...baseCols.filter(c => c.key !== "delta")],
-  group(m => m.opps), "n", -1);
 
 // ---------- 比賽明細 ----------
 const desc = [...M].map((m, i) => ({ ...m, no: i + 1 })).reverse();
